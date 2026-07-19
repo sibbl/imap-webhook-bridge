@@ -52,10 +52,18 @@ export class ImapFlowClient implements MailboxClient {
       },
       async waitForChange(waitSignal: AbortSignal): Promise<void> {
         if (!client.usable) throw new Error('IMAP connection closed');
-        await new Promise<void>((resolve) => {
+        await new Promise<void>((resolve, reject) => {
           const done = () => { changed = undefined; waitSignal.removeEventListener('abort', done); resolve(); };
           changed = done;
           waitSignal.addEventListener('abort', done, { once: true });
+          // Start IDLE immediately. ImapFlow's automatic IDLE waits for an
+          // inactivity timer, which can miss the notification window on some
+          // servers. A subsequent command ends the active IDLE cleanly.
+          void client.idle().catch((error: unknown) => {
+            changed = undefined;
+            waitSignal.removeEventListener('abort', done);
+            reject(error instanceof Error ? error : new Error(String(error)));
+          });
         });
       },
       async close(): Promise<void> {

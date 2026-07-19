@@ -11,6 +11,7 @@ const mocked = vi.hoisted(() => {
     release = vi.fn();
     getMailboxLock = vi.fn(async () => ({ release: this.release }));
     search = vi.fn(async () => [2, 3, 4]);
+    idle = vi.fn(async () => true);
     fetchOne = vi.fn(async (): Promise<{ source: Buffer; internalDate: string } | false> => ({
       source: Buffer.from('Subject: test\r\n\r\nbody'), internalDate: '2026-07-19T09:00:00Z',
     }));
@@ -51,6 +52,7 @@ describe('ImapFlowClient', () => {
     const session = await new ImapFlowClient({ host: 'h', port: 993, secure: true, user: 'u', password: 'p', mailbox: 'I' }).open(controller.signal);
     const client = mocked.instances.at(-1);
     const waiting = session.waitForChange(controller.signal);
+    expect(client?.idle).toHaveBeenCalledOnce();
     client?.emit('exists', { count: 1 });
     await waiting;
     controller.abort();
