@@ -1,0 +1,12 @@
+services:
+  bridge:
+    image: ghcr.io/sibbl/imap-webhook-bridge:latest
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - bridge-data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  bridge-data:

@@ -1,0 +1,38 @@
+{
+  "name": "imap-webhook-bridge",
+  "version": "0.1.0",
+  "description": "Reliable IMAP IDLE to webhook bridge",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build"
+  },
+  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@10.28.1",
+  "license": "MIT",
+  "dependencies": {
+    "imapflow": "^1.0.195",
+    "mailparser": "^3.7.4",
+    "pino": "^9.6.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/mailparser": "^3.4.6",
+    "@types/node": "^22.13.10",
+    "@vitest/coverage-v8": "^3.0.8",
+    "eslint": "^9.22.0",
+    "globals": "^16.0.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^3.0.8"
+  }
+}
