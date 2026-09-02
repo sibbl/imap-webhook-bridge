@@ -1,11 +1,12 @@
 import type { Logger } from 'pino';
 import { toMailEvent } from './event.js';
-import type { BridgeState, EventSink, MailboxClient, MailboxSession, StateStore } from './types.js';
+import type { BridgeState, ContentMode, EventSink, MailboxClient, MailboxSession, StateStore } from './types.js';
 
 export interface BridgeOptions {
   account: string;
   mailbox: string;
   initialSync: 'new-only' | 'existing';
+  contentMode: ContentMode;
   maxAttachmentBytes: number;
   reconnectMinMs?: number;
   reconnectMaxMs?: number;
@@ -66,6 +67,7 @@ export class Bridge {
         account: this.options.account,
         mailbox: this.options.mailbox,
         uidValidity: state.uidValidity,
+        contentMode: this.options.contentMode,
         maxAttachmentBytes: this.options.maxAttachmentBytes,
       });
       await this.sink.deliver(event);

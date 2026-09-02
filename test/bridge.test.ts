@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Bridge } from '../src/bridge.js';
 import { FakeClient, FakeSession, MemorySink, MemoryStore, raw, silentLogger } from './helpers.js';
 
-const options = { account: 'user@example.com', mailbox: 'INBOX', initialSync: 'existing' as const, maxAttachmentBytes: 1000, reconnectMinMs: 1, reconnectMaxMs: 2 };
+const options = { account: 'user@example.com', mailbox: 'INBOX', initialSync: 'existing' as const, contentMode: 'full' as const, maxAttachmentBytes: 1000, reconnectMinMs: 1, reconnectMaxMs: 2 };
 
 describe('Bridge', () => {
   it('delivers pending messages in UID order and advances state after each', async () => {

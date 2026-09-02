@@ -29,6 +29,7 @@ const bridge = new Bridge(
     account: config.imap.user,
     mailbox: config.imap.mailbox,
     initialSync: config.initialSync,
+    contentMode: config.contentMode,
     maxAttachmentBytes: config.maxAttachmentBytes,
   },
 );

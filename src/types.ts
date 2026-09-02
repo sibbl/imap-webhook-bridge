@@ -3,6 +3,8 @@ export interface BridgeState {
   lastUid: number;
 }
 
+export type ContentMode = 'full' | 'plain';
+
 export interface AttachmentPayload {
   filename: string | null;
   contentType: string;

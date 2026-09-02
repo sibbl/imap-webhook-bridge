@@ -46,6 +46,7 @@ No inbound network port is required. Port `8080` only serves optional liveness a
 | `WEBHOOK_SIGNING_SECRET` | empty | Optional HMAC-SHA256 secret, minimum 16 characters |
 | `INITIAL_SYNC` | `new-only` | `new-only` ignores existing mail; `existing` backfills it |
 | `STATE_PATH` | `./data/state.json` | Durable UID cursor file |
+| `CONTENT_MODE` | `full` | `full` sends plain text and HTML; `plain` preserves plain text and sets `html` to `null` |
 | `MAX_ATTACHMENT_BYTES` | `10485760` | Per-attachment inline limit; larger content is omitted |
 | `WEBHOOK_MAX_ATTEMPTS` | `5` | Attempts for transient HTTP/network failures |
 | `WEBHOOK_TIMEOUT_MS` | `30000` | Timeout per attempt |
@@ -84,6 +85,8 @@ Every request includes `Idempotency-Key` and `X-Imap-Webhook-Id`. With a signing
 - `X-Imap-Webhook-Signature-256`: `sha256=<hex HMAC>` over `<timestamp>.<raw JSON body>`
 
 Reject signatures with an old timestamp to prevent replay attacks. Respond with any `2xx` status to acknowledge delivery. The bridge retries network failures, `408`, `429`, and `5xx`; other `4xx` responses are permanent failures for that session and will be attempted again after reconnect.
+
+Set `CONTENT_MODE=plain` for webhook consumers with strict request-body limits. MIME parsing still preserves the plain-text body and all message and attachment metadata, but omits the often much larger HTML representation. The original message remains unchanged in the read-only IMAP mailbox.
 
 ## Failure and recovery model
 

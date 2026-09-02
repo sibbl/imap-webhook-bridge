@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { simpleParser } from 'mailparser';
 import type { AddressObject } from 'mailparser';
-import type { MailEvent, RawMessage } from './types.js';
+import type { ContentMode, MailEvent, RawMessage } from './types.js';
 
 function addresses(value: AddressObject | AddressObject[] | undefined) {
   if (!value) return [];
@@ -16,7 +16,13 @@ export function eventId(account: string, mailbox: string, uidValidity: string, u
 
 export async function toMailEvent(
   message: RawMessage,
-  context: { account: string; mailbox: string; uidValidity: string; maxAttachmentBytes: number },
+  context: {
+    account: string;
+    mailbox: string;
+    uidValidity: string;
+    contentMode: ContentMode;
+    maxAttachmentBytes: number;
+  },
 ): Promise<MailEvent> {
   const parsed = await simpleParser(message.source);
   const headers: Record<string, string> = {};
@@ -37,7 +43,7 @@ export async function toMailEvent(
     to: addresses(parsed.to),
     cc: addresses(parsed.cc),
     text: parsed.text || null,
-    html: typeof parsed.html === 'string' ? parsed.html : null,
+    html: context.contentMode === 'full' && typeof parsed.html === 'string' ? parsed.html : null,
     headers,
     attachments: parsed.attachments.map((attachment) => {
       const base = { filename: attachment.filename ?? null, contentType: attachment.contentType, size: attachment.size };
